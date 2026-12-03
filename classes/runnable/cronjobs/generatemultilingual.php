@@ -384,6 +384,17 @@ class Generatemultilingual extends \Exponential\Runnable\CronjobPart
                 $lastmod = $dom->createTextNode( $modified );
                 $lastmod = $subNode->appendChild( $lastmod );
             }
+
+            /**
+             * The pages of [SitemapSettings] ExtraURLs[] that are no content node, on this siteaccess's site URL
+             * (classes/bcgooglesitemapsextraurls.php)
+             */
+            if ( !class_exists( '\bcGoogleSitemapsExtraURLs' ) )
+                require_once __DIR__ . '/../../bcgooglesitemapsextraurls.php';
+            $extraURLs = \bcGoogleSitemapsExtraURLs::fromINI( \eZINI::instance( 'bcgooglesitemaps.ini' ), $sitemapLinkProtocol, $siteaccesses[ $key ]['siteurl'] );
+            $extraAdded = \bcGoogleSitemapsExtraURLs::append( $dom, $root, $extraURLs );
+            if ( !$isQuiet && $extraURLs )
+                $cli->output( "Extra URLs (ExtraURLs[]): $extraAdded added, " . ( count( $extraURLs ) - $extraAdded ) . " already listed\n" );
         } // BC: End foreach( $siteaccesses as $siteaccess )
 
 

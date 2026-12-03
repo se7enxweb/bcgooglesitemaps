@@ -340,6 +340,16 @@ class Generate extends \Exponential\Runnable\CronjobPart
             }
 
             /**
+             * The pages of [SitemapSettings] ExtraURLs[] that are no content node (classes/bcgooglesitemapsextraurls.php)
+             */
+            if ( !class_exists( '\bcGoogleSitemapsExtraURLs' ) )
+                require_once __DIR__ . '/../../bcgooglesitemapsextraurls.php';
+            $extraURLs = \bcGoogleSitemapsExtraURLs::fromINI( \eZINI::instance( 'bcgooglesitemaps.ini' ), $sitemapLinkProtocol, $siteURL );
+            $extraAdded = \bcGoogleSitemapsExtraURLs::append( $dom, $root, $extraURLs );
+            if ( !$isQuiet && $extraURLs )
+                $cli->output( "Extra URLs (ExtraURLs[]): $extraAdded added, " . ( count( $extraURLs ) - $extraAdded ) . " already listed\n" );
+
+            /**
              * BC: Build output xml data file name
              */
             $xmlDataFile = $sitemapPath . '/' . $sitemapName . '_' . $siteaccess['siteaccess'] . $sitemapSuffix;
