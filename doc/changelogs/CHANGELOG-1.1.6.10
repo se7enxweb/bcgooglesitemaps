@@ -1,0 +1,3 @@
+CHANGELOG 1.1.6.10
+
+- Updated: The extension's own bcgooglesitemaps.ini no longer has an uncommented "ExtraURLs[]" line. In 1.1.6.9 it reset a list given in a siteaccess wherever extension settings are read after the siteaccess, so the sitemap got none of its extra pages.
