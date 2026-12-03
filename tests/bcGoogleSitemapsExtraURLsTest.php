@@ -10,6 +10,7 @@
  *  SX-03 - Each address once, in the order given
  *  SX-04 - append() adds a <url><loc> for each address not listed yet, without <lastmod>
  *  SX-05 - Both cronjobs add the list before they write the file
+ *  SX-06 - The extension's own settings never reset the list (no uncommented "ExtraURLs[]" line)
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license For full copyright and license information view LICENSE file distributed with this source code.
@@ -69,6 +70,13 @@ class bcGoogleSitemapsExtraURLsTest extends TestCase
             $locs[] = $loc->textContent;
         $this->assertSame( array( 'https://se7enx.com/domains', 'https://se7enx.com/domains/transfer' ), $locs );
         $this->assertSame( 0, $root->getElementsByTagName( 'lastmod' )->length );
+    }
+
+    /** SX-06 */
+    public function testDefaultSettingsNeverResetTheList()
+    {
+        $source = (string)file_get_contents( dirname( __DIR__ ) . '/settings/bcgooglesitemaps.ini.append.php' );
+        $this->assertSame( 0, preg_match( '/^ExtraURLs\[\]/m', $source ) );
     }
 
     /** SX-05 */

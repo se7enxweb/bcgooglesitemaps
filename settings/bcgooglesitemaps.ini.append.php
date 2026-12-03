@@ -18,8 +18,9 @@ Path=
 # Pages to list although they are no content node (a module view behind a URL alias, an extension's landing page).
 # The cronjobs generate and generatemultilingual add them after the content nodes, once each, without <lastmod>.
 # A path of the site (with or without the leading slash) is put after Protocol and the siteaccess SiteURL, as the
-# content nodes are; a full http(s) address is listed as it is.
-ExtraURLs[]
+# content nodes are; a full http(s) address is listed as it is. There is no "ExtraURLs[]" line here on purpose: an
+# empty one would reset a list given in a siteaccess whenever extension settings are read after the siteaccess.
+#ExtraURLs[]
 #ExtraURLs[]=domains
 #ExtraURLs[]=/domains/transfer
 #ExtraURLs[]=https://www.example.com/landing
