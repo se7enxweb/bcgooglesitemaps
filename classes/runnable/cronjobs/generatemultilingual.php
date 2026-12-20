@@ -176,6 +176,13 @@ class Generatemultilingual extends \Exponential\Runnable\CronjobPart
              */
             $classFilterType = $bcgooglesitemapsINI->variable( 'Classes', 'ClassFilterType' );
             $classFilterArray = $bcgooglesitemapsINI->variable( 'Classes', 'ClassFilterArray' );
+
+            /**
+             * BC: Define content tree node iteration node_id exclusion filter. Array of node_ids to exclude.
+             */
+            if ( !class_exists( '\bcGoogleSitemapsExcludedNodes' ) )
+                require_once __DIR__ . '/../../bcgooglesitemapsexcludednodes.php';
+            $excludeNodeIDs = \bcGoogleSitemapsExcludedNodes::fromINI( $bcgooglesitemapsINI );
         }
         else
         {
@@ -330,6 +337,14 @@ class Generatemultilingual extends \Exponential\Runnable\CronjobPart
              */
             foreach( $siteaccessNodesArray as $subTreeNode )
             {
+                /**
+                 * BC: Test for exclude nodes
+                 */
+                if ( \bcGoogleSitemapsExcludedNodes::excludes( $excludeNodeIDs, $subTreeNode->attribute( 'node_id' ), $subTreeNode->attribute( 'path_string' ) ) )
+                {
+                    continue;
+                }
+
                 /**
                  * BC: Site node url alias (calculation)
                  */

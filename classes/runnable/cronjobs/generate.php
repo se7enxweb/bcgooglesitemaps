@@ -126,8 +126,9 @@ class Generate extends \Exponential\Runnable\CronjobPart
             /**
              * BC: Define content tree node iteration node_id exclusion filter. Array of node_ids to exclude.
              */
-            $excludeNodes = $bcgooglesitemapsINI->variable( 'NodeSettings', 'ExcludeNodes' ) == 'enabled' ? true : false;
-            $excludeNodeIDs = $bcgooglesitemapsINI->variable( 'NodeSettings', 'ExcludedNodeIDs' );
+            if ( !class_exists( '\bcGoogleSitemapsExcludedNodes' ) )
+                require_once __DIR__ . '/../../bcgooglesitemapsexcludednodes.php';
+            $excludeNodeIDs = \bcGoogleSitemapsExcludedNodes::fromINI( $bcgooglesitemapsINI );
         }
         else
         {
@@ -282,13 +283,10 @@ class Generate extends \Exponential\Runnable\CronjobPart
                 /**
                  * BC: Test for exclude nodes
                  */
-        	 if( $excludeNodes )
-        	 {
-                     if ( in_array( $nodeID, $excludeNodeIDs ) || str_contains( $nodeIDPath, implode( $excludeNodeIDs ) ) )
-                     {
-                         continue;
-                     }
-                 }
+                if ( \bcGoogleSitemapsExcludedNodes::excludes( $excludeNodeIDs, $nodeID, $nodeIDPath ) )
+                {
+                    continue;
+                }
 
                 /**
                  * BC: Fetch node's object
