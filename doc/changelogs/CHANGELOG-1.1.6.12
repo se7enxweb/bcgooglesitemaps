@@ -1,3 +1,3 @@
-CHANGELOG (unreleased, after 1.1.6.11)
+CHANGELOG 1.1.6.12
 
 - Fixed: [NodeSettings] ExcludedNodeIDs[] with ExcludeNodes=enabled leaves out each listed node and its subtree. The IDs were joined without a separator and looked for as text in each node's path, so several IDs excluded nothing, an ID matched the digits of another (23 in /1/2/233/), and an empty list left out every node. bcGoogleSitemapsExcludedNodes compares the IDs of the path, and the cronjob generatemultilingual, which ignored the setting, applies it too.
