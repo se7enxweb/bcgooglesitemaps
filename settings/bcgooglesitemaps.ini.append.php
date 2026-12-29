@@ -1,18 +1,21 @@
 <?php /* #?ini charset="utf-8"?
 
+# Every setting here is commented out and shows its default (classes/bcgooglesitemapssettings.php). Set your own values in
+# settings/override/ or settings/siteaccess/<name>/: an active line here would replace those of a siteaccess wherever
+# the settings of an extension are read after the siteaccess.
 [BCGoogleSitemapSettings]
 # Content subtree NodeID to include in sitemap content
-SitemapRootNodeID=2
+#SitemapRootNodeID=2
 # Sitemap link default protocol
-Protocol=https
+#Protocol=https
 # Sitemap XML file name prefix
-Filename=sitemap
+#Filename=sitemap
 # Sitemap XML file name suffix
-Filesuffix=.xml
+#Filesuffix=.xml
 # Sitemap output directory path. Path to save sitemap into.
 # Default is empty which causes code to use site.ini:[FileSettings] VarDir path
 # Path is relative to the eZ Publish root directory
-Path=
+#Path=
 
 [SitemapSettings]
 # Pages to list although they are no content node (a module view behind a URL alias, an extension's landing page).
@@ -24,6 +27,10 @@ Path=
 #ExtraURLs[]=domains
 #ExtraURLs[]=/domains/transfer
 #ExtraURLs[]=https://www.example.com/landing
+# The address a siteaccess' sitemap names its pages under, when visitors reach the siteaccess under another one than
+# its site.ini [SiteSettings] SiteURL. Without the protocol; the key is the name of the siteaccess.
+#SiteURLs[]
+#SiteURLs[blog]=blog.example.com
 
 [SiteAccessSettings]
 # Specify every siteaccess a separate sitemap shall be created for.
@@ -35,10 +42,10 @@ Path=
 
 [Classes]
 # Specify include or exclude of objects of classes listed in ClassFilterArray
-ClassFilterType=exclude
+#ClassFilterType=exclude
 
 # Specify object classes to include or exclude from sitemap
-ClassFilterArray[]
+#ClassFilterArray[]
 #ClassFilterArray[]=folder
 #ClassFilterArray[]=article
 #ClassFilterArray[]=image
@@ -48,10 +55,10 @@ ClassFilterArray[]
 [NodeSettings]
 # Set this setting to false to include only main node of content objects in sitemap
 # Set this setting to true to include all nodes of content object in sitemap
-Main_Node_Only=false
-ExcludeNodes=disabled
+#Main_Node_Only=false
+#ExcludeNodes=disabled
 # Add parent nodeIDs to exclude content tree results from sitemap
-ExcludedNodeIDs[]
+#ExcludedNodeIDs[]
 #ExcludedNodeIDs[]=341
 
 */ ?>

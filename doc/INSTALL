@@ -190,7 +190,9 @@ php bin/php/ezpgenerateautoloads.php -v -e;
 7. Settings configuration
    ===========================
 
-   Make an override for the file googlesitemaps.ini.append.php and edit the settings for the siteaccesses. It might look like this:
+   The extension's own settings/bcgooglesitemaps.ini.append.php only shows the settings and their defaults, every line in it is a
+   comment. Put your values into settings/override/bcgooglesitemaps.ini.append.php or, for one siteaccess, into
+   settings/siteaccess/<name>/bcgooglesitemaps.ini.append.php. It might look like this:
 
     [SiteAccessSettings]
     SiteAccessArray[]
