@@ -47,4 +47,17 @@ class bcGoogleSitemapsSettingsTest extends TestCase
         $this->assertSame( '2', bcGoogleSitemapsSettings::value( $ini, 'BCGoogleSitemapSettings', 'SitemapRootNodeID' ) );
         $this->assertSame( array(), bcGoogleSitemapsSettings::value( $ini, 'Classes', 'ClassFilterArray' ) );
     }
+
+    /** ST-04: another address for the sitemap only; without the setting the siteaccess' own SiteURL, as before */
+    public function testTheSitemapsAddressCanDifferFromSiteURL()
+    {
+        $ini = new class { public $v = array(); function hasVariable( $g, $n ) { return isset( $this->v[$g][$n] ); }
+            function variable( $g, $n ) { return $this->v[$g][$n]; } };
+        $this->assertSame( 'www.example.com/', bcGoogleSitemapsSettings::siteURL( $ini, 'blog', 'www.example.com' ) );
+        $this->assertSame( 'www.example.com/en/', bcGoogleSitemapsSettings::siteURL( $ini, 'blog', 'www.example.com/en/' ) );
+        $ini->v = array( 'SitemapSettings' => array( 'SiteURLs' => array( 'blog' => 'blog.example.com', 'empty' => '' ) ) );
+        $this->assertSame( 'blog.example.com/', bcGoogleSitemapsSettings::siteURL( $ini, 'blog', 'www.example.com' ) );
+        $this->assertSame( 'www.example.com/', bcGoogleSitemapsSettings::siteURL( $ini, 'news', 'www.example.com' ) );
+        $this->assertSame( 'www.example.com/', bcGoogleSitemapsSettings::siteURL( $ini, 'empty', 'www.example.com' ) );
+    }
 }

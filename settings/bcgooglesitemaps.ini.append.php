@@ -27,6 +27,10 @@
 #ExtraURLs[]=domains
 #ExtraURLs[]=/domains/transfer
 #ExtraURLs[]=https://www.example.com/landing
+# The address a siteaccess' sitemap names its pages under, when visitors reach the siteaccess under another one than
+# its site.ini [SiteSettings] SiteURL. Without the protocol; the key is the name of the siteaccess.
+#SiteURLs[]
+#SiteURLs[blog]=blog.example.com
 
 [SiteAccessSettings]
 # Specify every siteaccess a separate sitemap shall be created for.

@@ -226,11 +226,7 @@ class Generatemultilingual extends \Exponential\Runnable\CronjobPart
             /**
              * BC: Fetch siteaccess site url
              */
-            $siteURL = $siteAccessINI->variable( 'SiteSettings', 'SiteURL' );
-
-            if( substr( $siteURL, -1) != '/' ) {
-                $siteURL .= '/';
-            }
+            $siteURL = \bcGoogleSitemapsSettings::siteURL( $bcgooglesitemapsINI, $siteAccess, $siteAccessINI->variable( 'SiteSettings', 'SiteURL' ) );
 
             /**
              * BC: Fetch siteaccess site languages list and build array of siteaccess specific settings

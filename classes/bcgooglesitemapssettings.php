@@ -30,4 +30,21 @@ class bcGoogleSitemapsSettings
     {
         return $ini->hasVariable( $group, $name ) ? $ini->variable( $group, $name ) : self::DEFAULTS[$group][$name];
     }
+
+    /**
+     * The address (host, with a path when it has one) the sitemap of a siteaccess names its pages under, with a slash at
+     * its end: [SitemapSettings] SiteURLs[<siteaccess>] when given, else the siteaccess' own SiteURL.
+     *
+     * @param eZINI $ini bcgooglesitemaps.ini
+     * @param string $siteAccess
+     * @param string $siteURL site.ini [SiteSettings] SiteURL of the siteaccess
+     * @return string
+     */
+    public static function siteURL( $ini, $siteAccess, $siteURL )
+    {
+        $own = $ini->hasVariable( 'SitemapSettings', 'SiteURLs' ) ? (array)$ini->variable( 'SitemapSettings', 'SiteURLs' ) : array();
+        if ( isset( $own[$siteAccess] ) && trim( $own[$siteAccess] ) !== '' )
+            $siteURL = trim( $own[$siteAccess] );
+        return rtrim( $siteURL, '/' ) . '/';
+    }
 }

@@ -203,10 +203,7 @@ class Generate extends \Exponential\Runnable\CronjobPart
             /**
              * BC: Fetch siteaccess site url
              */
-            $siteURL = $siteaccess['siteurl'];
-            if( substr( $siteURL, -1) != '/' ) {
-                $siteURL .= '/';
-            }
+            $siteURL = \bcGoogleSitemapsSettings::siteURL( $bcgooglesitemapsINI, $siteaccess['siteaccess'], $siteaccess['siteurl'] );
 
             /**
              * Get the Sitemap's root node
