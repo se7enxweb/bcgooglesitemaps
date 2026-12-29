@@ -1,0 +1,16 @@
+CHANGELOG 1.1.6.13
+
+A site's own sitemap settings are applied again, and a sitemap can have its own address.
+
+Fixed
+- The settings of a siteaccess are no longer replaced by those of the package. The package's settings file held the defaults as active lines. Where the settings of an extension are read after those of the siteaccess, `SitemapRootNodeID` was always 2 and `ClassFilterArray[]` always empty, so every sitemap job of an installation wrote the same complete list. The defaults are now in the code; the settings file shows them as comments.
+
+Added
+- `[SitemapSettings] SiteURLs[<siteaccess>]=blog.example.com`: the address a sitemap names its pages under, for a siteaccess that visitors reach under another address than its `SiteURL`. Without it the `SiteURL` is used, as before.
+
+Before you update
+- If you have your own values in `settings/siteaccess/<name>/bcgooglesitemaps.ini.append.php` that were not applied until now, they are applied with this version. The sitemap can become shorter. Compare the number of addresses before and after.
+- `ExcludedNodeIDs[]` needs `ExcludeNodes=enabled`, as before.
+- Sites that keep their values in `settings/override/` see no change.
+
+Update: `composer update se7enxweb/bcgooglesitemaps`
