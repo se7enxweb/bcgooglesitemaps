@@ -75,37 +75,33 @@ class Generate extends \Exponential\Runnable\CronjobPart
         $ini = \eZINI::instance( 'site.ini' );
         $bcgooglesitemapsINI = \eZINI::instance( 'bcgooglesitemaps.ini' );
 
+        if ( !class_exists( '\bcGoogleSitemapsSettings' ) )
+            require_once __DIR__ . '/../../bcgooglesitemapssettings.php';
+
         /**
          * BC: Testing for settings required by the script and defining other variables required by the script
          */
-        if ( $bcgooglesitemapsINI->hasVariable( 'BCGoogleSitemapSettings', 'SitemapRootNodeID' ) &&
-             $bcgooglesitemapsINI->hasVariable( 'BCGoogleSitemapSettings', 'Path' ) &&
-             $bcgooglesitemapsINI->hasVariable( 'BCGoogleSitemapSettings', 'Filename' ) &&
-             $bcgooglesitemapsINI->hasVariable( 'BCGoogleSitemapSettings', 'Filesuffix' ) &&
-             $bcgooglesitemapsINI->hasVariable( 'BCGoogleSitemapSettings', 'Protocol' ) &&
-             $bcgooglesitemapsINI->hasVariable( 'Classes', 'ClassFilterType' ) &&
-             $bcgooglesitemapsINI->hasVariable( 'Classes', 'ClassFilterArray' ) &&
-             $ini->hasVariable( 'SiteSettings', 'SiteURL' ) &&
+        if ( $ini->hasVariable( 'SiteSettings', 'SiteURL' ) &&
              $ini->hasVariable( 'FileSettings', 'VarDir' )
         )
         {
             /**
              * BC: Define root content tree node ID
              */
-            $sitemapRootNodeID = $bcgooglesitemapsINI->variable( 'BCGoogleSitemapSettings', 'SitemapRootNodeID' );
+            $sitemapRootNodeID = \bcGoogleSitemapsSettings::value( $bcgooglesitemapsINI, 'BCGoogleSitemapSettings', 'SitemapRootNodeID' );
 
             /**
              * BC: Define the sitemap basename and output file suffix
              */
-            $sitemapName = $bcgooglesitemapsINI->variable( 'BCGoogleSitemapSettings', 'Filename' );
-            $sitemapSuffix = $bcgooglesitemapsINI->variable( 'BCGoogleSitemapSettings', 'Filesuffix' );
+            $sitemapName = \bcGoogleSitemapsSettings::value( $bcgooglesitemapsINI, 'BCGoogleSitemapSettings', 'Filename' );
+            $sitemapSuffix = \bcGoogleSitemapsSettings::value( $bcgooglesitemapsINI, 'BCGoogleSitemapSettings', 'Filesuffix' );
 
             /**
              * BC: Define the sitemap base path, output file directory path. Path to directory to write out generated sitemaps
              */
-            if( $bcgooglesitemapsINI->variable( 'BCGoogleSitemapSettings', 'Path' ) != false )
+            if( \bcGoogleSitemapsSettings::value( $bcgooglesitemapsINI, 'BCGoogleSitemapSettings', 'Path' ) != false )
             {
-                $sitemapPath = $bcgooglesitemapsINI->variable( 'BCGoogleSitemapSettings', 'Path' );
+                $sitemapPath = \bcGoogleSitemapsSettings::value( $bcgooglesitemapsINI, 'BCGoogleSitemapSettings', 'Path' );
             }
             else
             {
@@ -115,13 +111,13 @@ class Generate extends \Exponential\Runnable\CronjobPart
             /**
              * BC: Define the sitemap link protocol. Default http
              */
-            $sitemapLinkProtocol = $bcgooglesitemapsINI->variable( 'BCGoogleSitemapSettings', 'Protocol' );
+            $sitemapLinkProtocol = \bcGoogleSitemapsSettings::value( $bcgooglesitemapsINI, 'BCGoogleSitemapSettings', 'Protocol' );
 
             /**
              * BC: Define content tree node fetch class filter. Array of class identifiers and whether to include or exclude them.
              */
-            $classFilterType = $bcgooglesitemapsINI->variable( 'Classes', 'ClassFilterType' );
-            $classFilterArray = $bcgooglesitemapsINI->variable( 'Classes', 'ClassFilterArray' );
+            $classFilterType = \bcGoogleSitemapsSettings::value( $bcgooglesitemapsINI, 'Classes', 'ClassFilterType' );
+            $classFilterArray = \bcGoogleSitemapsSettings::value( $bcgooglesitemapsINI, 'Classes', 'ClassFilterArray' );
 
             /**
              * BC: Define content tree node iteration node_id exclusion filter. Array of node_ids to exclude.
